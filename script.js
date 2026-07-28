@@ -1,3 +1,9 @@
+let humanPoint = 0;
+let computerPoint = 0;
+//Dom manipulation
+const buttons = document.querySelectorAll("button");
+const result = document.querySelector("#result");
+const scoreboard = document.querySelector("#scoreboard");
 
 
 function getComputerChoice () {
@@ -15,68 +21,54 @@ function getComputerChoice () {
 }
 
 
-function getHumanChoice() {
-    let humanChoice = prompt("Please choose between 'rock', 'paper' or 'scissors'.");
-    return humanChoice.toLowerCase();
-}
-
 
 function playRound (humanChoice, computerChoice) {
-    if (humanChoice === computerChoice) {
-        console.log(`It's a tie!, both players chose ${humanChoice}`);
-        return "tie";
+
+    if(humanPoint == 5 || computerPoint == 5) {
+        humanPoint = 0;
+        computerPoint = 0;
     }
 
-    if (
+
+
+
+    if (humanChoice === computerChoice) {
+        result.textContent = `It's a tie!, both players chose ${humanChoice}`;
+    }
+
+    else if (
         humanChoice === "rock" && computerChoice ==="scissors" ||
         humanChoice === "paper" && computerChoice ==="rock" ||
         humanChoice === "scissors" && computerChoice ==="paper"
 
     ) {
 
-        console.log(`You win this round! ${humanChoice} beats ${computerChoice}`);
-        return "human";
+        result.textContent = `You win this round! ${humanChoice} beats ${computerChoice}`;
+        humanPoint++;
     } 
 
     else {
-        console.log(`You lose this round! ${computerChoice} beats ${humanChoice}`);
-        return "computer";
+        result.textContent = `You lose this round! ${computerChoice} beats ${humanChoice}`;
+        computerPoint++;
     }
-}
 
 
-function playGame(){
+    scoreboard.textContent = `Score = Player:${humanPoint} | Computer:${computerPoint}`;
+
+   if (humanPoint ==5) {
+        result.textContent = `You won the game with ${humanPoint}:${computerPoint} points!`;
+    }
+    else if (computerPoint==5) {
+        result.textContent = `You lost the game with ${computerPoint}:${humanPoint} points!`;
+    }
     
-    let humanPoint = 0;
-    let computerPoint = 0;
 
-    for (let i=0; i<5; i++) {
-        let human_choice = getHumanChoice();
-        let pc_choice  =getComputerChoice();
-
-        let winner = playRound(human_choice, pc_choice);
-
-        if (winner ==="human") {
-            humanPoint++;    
-        }
-        else if (winner ==="computer") {
-            computerPoint++;
-        }
-
-    }
-
-
-   if (humanPoint > computerPoint) {
-        console.log(`You won the game with ${humanPoint}:${computerPoint} points!`);
-    }
-    else if (humanPoint === computerPoint) {
-        console.log(`It's a tie game with ${humanPoint}:${computerPoint} points!`);
-    }
-    else {
-        console.log(`You lost the game with ${computerPoint}:${humanPoint} points!`);
-    }
 }
+ 
 
+for (const button of buttons) {
+    button.addEventListener("click", () =>{
+        playRound(button.id, getComputerChoice())
+    })
+};
 
-
-playGame();
